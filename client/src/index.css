@@ -1,0 +1,209 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ─────────────────────────────────────────
+   INDIGO INSTITUTE BRAND DESIGN SYSTEM
+   ─────────────────────────────────────────
+   Primary BG:   #1A1F3C (navy)
+   Deep BG:      #10142A (navy2)
+   Fuchsia:      #EA5E86 (primary CTA)
+   Teal:         #47B5A8 (correct/success)
+   Daffodil:     #FFD747 (hover/highlight)
+   Cobalt:       #5E69FF (selected/active)
+   Lavender:     #C9B3E8 (premolar accent)
+   Peach:        #FBB28B (warm accent)
+   Cream:        #FAF7F2 (light sections)
+   Font Display: Unbounded (bold, uppercase)
+   Font Body:    DM Sans
+   ───────────────────────────────────────── */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+:root {
+  /* Indigo brand colors as CSS variables */
+  --indigo-navy:    #1A1F3C;
+  --indigo-navy2:   #10142A;
+  --indigo-fuchsia: #EA5E86;
+  --indigo-teal:    #47B5A8;
+  --indigo-daffodil:#FFD747;
+  --indigo-cobalt:  #5E69FF;
+  --indigo-lavender:#C9B3E8;
+  --indigo-peach:   #FBB28B;
+  --indigo-cream:   #FAF7F2;
+  --indigo-muted:   rgba(255,255,255,0.6);
+  --indigo-line:    rgba(255,255,255,0.08);
+
+  /* Tailwind theme tokens */
+  --radius: 0.5rem;
+  --background: oklch(0.15 0.03 265);       /* #1A1F3C navy */
+  --foreground: oklch(0.95 0.005 265);
+  --card: oklch(0.12 0.04 265);             /* #10142A navy2 */
+  --card-foreground: oklch(0.95 0.005 265);
+  --popover: oklch(0.12 0.04 265);
+  --popover-foreground: oklch(0.95 0.005 265);
+  --primary: oklch(0.65 0.18 355);          /* fuchsia */
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.20 0.04 265);
+  --secondary-foreground: oklch(0.85 0.01 265);
+  --muted: oklch(0.22 0.03 265);
+  --muted-foreground: oklch(0.65 0.02 265);
+  --accent: oklch(0.55 0.15 260);           /* cobalt */
+  --accent-foreground: oklch(1 0 0);
+  --destructive: oklch(0.60 0.22 25);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.65 0.18 355);
+}
+
+.dark {
+  --background: oklch(0.15 0.03 265);
+  --foreground: oklch(0.95 0.005 265);
+  --card: oklch(0.12 0.04 265);
+  --card-foreground: oklch(0.95 0.005 265);
+  --popover: oklch(0.12 0.04 265);
+  --popover-foreground: oklch(0.95 0.005 265);
+  --primary: oklch(0.65 0.18 355);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.20 0.04 265);
+  --secondary-foreground: oklch(0.85 0.01 265);
+  --muted: oklch(0.22 0.03 265);
+  --muted-foreground: oklch(0.65 0.02 265);
+  --accent: oklch(0.55 0.15 260);
+  --accent-foreground: oklch(1 0 0);
+  --destructive: oklch(0.60 0.22 25);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.65 0.18 355);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html, body {
+    height: 100%;
+    overflow: hidden;
+  }
+  #root {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'DM Sans', sans-serif;
+    background-color: #1A1F3C;
+    color: #ffffff;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Unbounded', sans-serif;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  a[href] {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+  @media (min-width: 640px) {
+    .container { padding-left: 1.5rem; padding-right: 1.5rem; }
+  }
+  @media (min-width: 1024px) {
+    .container { padding-left: 2rem; padding-right: 2rem; max-width: 1280px; }
+  }
+
+  /* Indigo brand button */
+  .btn-indigo {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.5rem 1.1rem;
+    border-radius: 0.4rem;
+    transition: all 0.15s ease;
+  }
+  .btn-indigo-primary {
+    background: #EA5E86;
+    color: white;
+    border: none;
+  }
+  .btn-indigo-primary:hover {
+    background: #d94d74;
+    transform: translateY(-1px);
+  }
+  .btn-indigo-outline {
+    background: transparent;
+    color: #EA5E86;
+    border: 2px solid #EA5E86;
+  }
+  .btn-indigo-outline:hover {
+    background: rgba(234,94,134,0.12);
+  }
+
+  /* Indigo card */
+  .card-indigo {
+    background: rgba(16,20,42,0.85);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 0.75rem;
+    backdrop-filter: blur(8px);
+  }
+
+  /* Dashed yellow border (Indigo interactive style) */
+  .border-dashed-indigo {
+    border: 2px dashed #FFD747;
+  }
+}
+
+/* Onboarding hint animations */
+@keyframes hint-spin {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-20deg); }
+  75% { transform: rotate(20deg); }
+}
+@keyframes hint-tap {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
